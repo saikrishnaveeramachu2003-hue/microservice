@@ -1,0 +1,73 @@
+.accordion-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 15px; /* better mobile spacing */
+}
+
+.accordion-item {
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+/* BUTTON */
+.accordion-button {
+  width: 100%;
+  background-color: #343a40;
+  color: #fff;
+  padding: 15px 20px; /* fixed padding */
+  border: none;
+  text-align: left;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion-button:hover {
+  background-color: #fd901d;
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.accordion-button.active {
+  background-color: #fd901d;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* BODY */
+.accordion-body {
+  background-color: #fd901d;
+  color: #f8f9fa;
+  padding: 20px;
+  line-height: 1.6;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Smooth fade animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 768px) {
+  .accordion-button {
+    font-size: 1rem;
+    padding: 12px 15px;
+  }
+
+  .accordion-body {
+    font-size: 0.95rem;
+    padding: 15px;
+  }
+}

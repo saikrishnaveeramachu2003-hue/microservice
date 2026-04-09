@@ -1,0 +1,63 @@
+services:
+
+  mysql:
+    image: mysql:8
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 3564
+      MYSQL_DATABASE: user
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 5
+
+  backend:
+    build: ./mail
+    container_name: backend
+    ports:
+      - "5700:5700"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/user?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 3564
+    restart: always
+
+  service:   # ✅ FIXED (this line was missing)
+    build: ./sssit-next/Service
+    container_name: service
+    ports:
+      - "9090:9090"
+    depends_on:
+      - backend
+    restart: always
+
+  website:
+    build: ./sssit-next
+    container_name: website
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+      - service
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:5700
+    restart: always
+
+  admin:
+    build: ./adminapp
+    container_name: admin
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  mysql_data:

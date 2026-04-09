@@ -1,0 +1,243 @@
+/* =========================
+   ROOT VARIABLES (THEME)
+========================= */
+
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --text: #000;
+  --bg-light: rgba(255,255,255,0.7);
+}
+
+body.dark {
+  --bg-light: rgba(15,23,42,0.8);
+  --text: #000;
+}
+
+/* =========================
+   NAVBAR CORE
+========================= */
+
+.main-navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+
+  background: var(--bg-light);
+  backdrop-filter: blur(14px);
+
+  transition: all 0.3s ease;
+}
+
+/* 🔥 SCROLL SHRINK */
+.main-navbar.shrink {
+  min-height: 60px;
+  box-shadow: 0 10px 25px rgba();
+}
+
+/* REMOVE DEFAULT */
+.navbar {
+  padding: 0 !important;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 22px;
+
+  background: linear-gradient(135deg,var(--primary),var(--primary-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   NAV LINKS
+========================= */
+
+.main-navbar .nav-link {
+  position: relative;
+  color: var(--text) !important;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 16px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+/* 🔥 UNDERLINE + GLOW */
+.main-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 18px;
+  left: 25%;
+  width: 0%;
+  height: 3px;
+
+  background: linear-gradient(135deg,var(--primary),var(--primary-dark));
+  border-radius: 10px;
+
+  transition: 0.3s ease;
+}
+
+.main-navbar .nav-link:hover::after {
+  width: 50%;
+}
+
+/* 🔥 HOVER EFFECT */
+.main-navbar .nav-link:hover {
+  color: var(--primary) !important;
+  text-shadow: 0 0 8px rgba(99,102,241,0.4);
+}
+
+/* =========================
+   CTA BUTTON
+========================= */
+
+.nav-btn {
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  border: none;
+
+  background: linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color: black;
+
+  transition: 0.3s ease;
+}
+
+/* 🔥 BUTTON HOVER */
+.nav-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(99,102,241,0.4);
+}
+
+/* =========================
+   DROPDOWN
+========================= */
+
+.dropdown-menu {
+  position: absolute;
+  top: 80px;
+
+  padding: 10px 0;
+  border-radius: 16px;
+  border: none;
+
+  background: var(--bg-light);
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  display: none;
+}
+
+/* ITEMS */
+.dropdown-item {
+  padding: 10px 20px;
+  transition: 0.3s ease;
+}
+
+/* 🔥 HOVER */
+.dropdown-item:hover {
+  background: linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color: white;
+}
+
+/* SHOW DROPDOWN */
+@media (min-width: 992px) {
+  .dropdown:hover .dropdown-menu {
+    display: block;
+    animation: fadeDown 0.3s ease;
+  }
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   HAMBURGER (ANIMATED)
+========================= */
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler span {
+  display: block;
+  height: 3px;
+  width: 25px;
+  background: var(--text);
+  margin: 5px 0;
+  transition: 0.3s;
+}
+
+/* ANIMATION */
+.navbar-toggler.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px,5px);
+}
+
+.navbar-toggler.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggler.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px,-5px);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 991px) {
+
+  .navbar-collapse {
+    background: linear-gradient(135deg,var(--primary),var(--primary-dark));
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .nav-link {
+    color: black!important;
+    height: auto;
+    padding: 12px;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .dropdown-menu {
+    position: static;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .dropdown-item {
+    color: white;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(255,255,255,0.2);
+  }
+}

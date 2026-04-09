@@ -1,0 +1,71 @@
+.floating-icons {
+  position: fixed;
+  right: 25px;
+  bottom: 75px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 9999;
+}
+
+.icon {
+  width: 70px;
+  height: 70px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.icon:hover {
+  transform: scale(1.12);
+}
+
+.icon img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+/* Message icon (red) */
+.message-icon {
+  background-color: #e53935;
+  width: 60px;
+  height: 60px;
+}
+
+.message-icon img {
+  width: 30px;
+  height: 30px;
+  filter: brightness(0) invert(1); /* white icon */
+}
+@media (max-width: 768px) {
+  .floating-icons {
+    right: 15px;
+    bottom: 20px;
+    gap: 12px;
+  }
+
+  .icon {
+    width: 55px;
+    height: 55px;
+  }
+
+  .icon img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .message-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .message-icon img {
+    width: 22px;
+    height: 22px;
+  }
+}

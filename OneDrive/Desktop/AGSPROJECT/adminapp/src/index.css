@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ===== Modern Dashboard Design ===== */
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+/* ===== Sidebar (Glass Effect Safe) ===== */
+.sidebar {
+  width: 230px;
+  height: 100vh;
+  position: fixed;
+
+  /* Transparent background REQUIRED for blur */
+  background: rgba(255, 255, 255, 0.08);
+
+  /* Blur with browser support */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+  padding-top: 20px;
+}
+
+/* Fallback for browsers not supporting backdrop-filter */
+@supports not ((backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0))) {
+  .sidebar {
+    background: rgba(20, 30, 48, 0.95);
+  }
+}
+
+.sidebar a {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  margin: 8px 12px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  transform: translateX(5px);
+}
+
+/* ===== Main Card ===== */
+.main-card {
+  margin-left: 260px;
+  margin-top: 40px;
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* ===== Table ===== */
+table {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border-collapse: collapse;
+}
+
+thead {
+  background: linear-gradient(90deg, #36d1dc, #5b86e5);
+  color: #fff;
+}
+
+th,
+td {
+  padding: 14px;
+  text-align: center;
+}
+
+tbody tr {
+  transition: 0.3s;
+}
+
+tbody tr:hover {
+  background: rgba(54, 209, 220, 0.12);
+}
+
+/* ===== Button ===== */
+.btn-add {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-add:hover {
+  transform: scale(1.05);
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ===== Navbar Animation ===== */
+@keyframes slideDown {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.nav-slide {
+  animation: slideDown 0.6s ease-out;
+}
+
+/* ===== Page Wrapper ===== */
+.page-wrapper {
+  margin-left: 260px; /* when sidebar open */
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+}
+
+/* ===== Mobile Responsive ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  .main-card {
+    margin-left: 0;
+    margin-top: 20px;
+  }
+
+  .page-wrapper {
+    margin-left: 0;
+  }
+}
